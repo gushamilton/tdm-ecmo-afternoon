@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12313b">
+  <meta name="description" content="A cross-trust clinical workshop on therapeutic drug monitoring in critical care, including ECMO, laboratory services and the sample-to-result pathway.">
+  <title>Therapeutic drug monitoring in critical care</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18343b;
+      --muted: #526b70;
+      --paper: #f6f7f2;
+      --surface: #ffffff;
+      --line: #d6e0dc;
+      --deep: #12313b;
+      --deep-soft: #1d4650;
+      --mint: #b8f0dc;
+      --mint-dark: #174c41;
+      --orange: #e4a56b;
+      --content: 1120px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 10;
+      padding: 0.65rem 0.9rem;
+      color: var(--deep);
+      background: #fff;
+      transform: translateY(-160%);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: #f5fbf8;
+      background: var(--deep);
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -15rem;
+      right: max(-8rem, calc((100vw - var(--content)) / 2 - 15rem));
+      width: 35rem;
+      height: 35rem;
+      border: 1px solid rgb(184 240 220 / 20%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3rem rgb(184 240 220 / 4%), 0 0 0 7rem rgb(184 240 220 / 3%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner,
+    .content {
+      width: min(calc(100% - 3rem), var(--content));
+      margin-inline: auto;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3.25rem, 7vw, 5.5rem);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0 0 1.25rem;
+      color: var(--mint);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 1.8rem;
+      height: 2px;
+      background: var(--orange);
+      content: "";
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 800px;
+      margin-bottom: 1.15rem;
+      font-size: clamp(2.6rem, 6vw, 5.4rem);
+      font-weight: 650;
+      letter-spacing: -0.055em;
+      line-height: 0.99;
+      text-wrap: balance;
+    }
+
+    .hero-intro {
+      max-width: 650px;
+      margin-bottom: 2.3rem;
+      color: #d3e3df;
+      font-size: clamp(1.05rem, 1.7vw, 1.24rem);
+      line-height: 1.55;
+    }
+
+    .event-facts {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 1.5rem;
+      align-items: end;
+      max-width: 930px;
+      padding-top: 1.45rem;
+      border-top: 1px solid rgb(245 251 248 / 22%);
+    }
+
+    .fact-label {
+      display: block;
+      margin-bottom: 0.32rem;
+      color: #b9d2cc;
+      font-size: 0.72rem;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .fact-value {
+      margin: 0;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 620;
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 1.15rem;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .button-primary {
+      color: var(--deep);
+      background: var(--mint);
+    }
+
+    .button-primary:hover { background: #d1f8e9; }
+
+    .button-secondary {
+      color: #f5fbf8;
+      border-color: rgb(245 251 248 / 40%);
+      background: transparent;
+    }
+
+    .button-secondary:hover {
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    main { padding-bottom: 4rem; }
+
+    .content { padding-top: clamp(3rem, 7vw, 5.5rem); }
+
+    h2 {
+      margin-bottom: 0.8rem;
+      color: var(--deep);
+      font-size: clamp(1.75rem, 3.3vw, 2.6rem);
+      font-weight: 650;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+
+    .intro-section {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(18rem, 1.2fr);
+      gap: clamp(2rem, 8vw, 7rem);
+      align-items: start;
+      padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .intro-section p:last-child { margin-bottom: 0; }
+
+    .intro-copy {
+      max-width: 660px;
+      color: #405a60;
+      font-size: 1.08rem;
+    }
+
+    .programme {
+      padding-top: clamp(3.5rem, 7vw, 5rem);
+    }
+
+    .programme-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      align-items: end;
+      margin-bottom: 1.65rem;
+    }
+
+    .programme-header p {
+      max-width: 330px;
+      margin-bottom: 0.15rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .programme-list {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      max-width: 920px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .programme-list li { display: contents; }
+
+    .programme-time,
+    .programme-detail {
+      padding-block: 1.05rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .programme-time {
+      color: var(--mint-dark);
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+
+    .programme-detail {
+      color: var(--ink);
+      font-weight: 560;
+    }
+
+    .programme-detail em {
+      color: var(--muted);
+      font-style: normal;
+      font-weight: 450;
+    }
+
+    .details-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 0.62fr);
+      gap: 2.5rem;
+      align-items: center;
+      margin-block: clamp(3.5rem, 7vw, 5.5rem);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      border-left: 4px solid var(--orange);
+      background: #eaf0eb;
+    }
+
+    .details-band h2 { margin-bottom: 0.45rem; font-size: clamp(1.5rem, 2.5vw, 2rem); }
+
+    .details-band p { margin-bottom: 0; color: #405a60; }
+
+    .register-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding-left: clamp(0rem, 3vw, 2rem);
+      border-left: 1px solid #c8d5d0;
+    }
+
+    .register-box .button-primary {
+      color: #fff;
+      background: var(--deep);
+    }
+
+    .register-box .button-primary:hover { background: var(--deep-soft); }
+
+    @media (max-width: 760px) {
+      .hero-inner, .content { width: min(calc(100% - 2rem), var(--content)); }
+
+      .event-facts {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1.25rem 1rem;
+      }
+
+      .event-facts .actions { grid-column: 1 / -1; padding-top: 0.2rem; }
+
+      .intro-section { grid-template-columns: 1fr; gap: 0.7rem; }
+
+      .programme-header {
+        align-items: start;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .details-band { grid-template-columns: 1fr; gap: 1.5rem; }
+
+      .register-box {
+        padding-top: 1.4rem;
+        padding-left: 0;
+        border-top: 1px solid #c8d5d0;
+        border-left: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-inner, .content { width: min(calc(100% - 1.5rem), var(--content)); }
+
+      .event-facts { grid-template-columns: 1fr; }
+
+      .event-facts .actions { grid-column: auto; }
+
+      .actions .button { flex: 1 1 auto; }
+
+      .programme-list { grid-template-columns: 4.6rem minmax(0, 1fr); }
+
+      .programme-time, .programme-detail { padding-block: 0.9rem; }
+
+      .programme-detail { padding-left: 0.15rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Cross-trust clinical workshop</p>
+      <h1>Therapeutic drug monitoring in critical care</h1>
+      <p class="hero-intro">A practical afternoon bringing critical care, pharmacy, microbiology and laboratory teams together around drug monitoring in ICU and ECMO.</p>
+
+      <div class="event-facts" aria-label="Event details">
+        <div>
+          <span class="fact-label">When</span>
+          <p class="fact-value"><time datetime="2027-01-12T14:00:00Z">Tuesday 12 January 2027</time><br>14:00–16:30 GMT</p>
+        </div>
+        <div>
+          <span class="fact-label">Where</span>
+          <p class="fact-value">Southmead Hospital<br>Room details to follow</p>
+        </div>
+        <nav class="actions" aria-label="Event actions">
+          <a class="button button-primary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=MH_ksn3NTkql2rGM8aQVGxphFMMo4AJJtf1sIwoNrNFUMVIzVVpJQk0yWjdZMUlQMlNURzYxQ0ZGNy4u">Register</a>
+          <a class="button button-secondary" href="tdm-critical-care.ics" download>Add to calendar</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="content">
+    <section class="intro-section" aria-labelledby="audience-heading">
+      <div>
+        <h2 id="audience-heading">Who it’s for</h2>
+      </div>
+      <div class="intro-copy">
+        <p>For adult, paediatric and neonatal critical care, pharmacy, microbiology and laboratory teams. The afternoon will cover therapeutic drug monitoring in general ICU and ECMO, what the laboratory can offer, and a cross-site sample-to-result pathway.</p>
+      </div>
+    </section>
+
+    <section class="programme" aria-labelledby="programme-heading">
+      <div class="programme-header">
+        <div>
+          <h2 id="programme-heading">Provisional programme</h2>
+        </div>
+        <p>Proposed speakers are shown in parentheses.</p>
+      </div>
+
+      <ol class="programme-list">
+        <li>
+          <time class="programme-time" datetime="14:00">14:00</time>
+          <div class="programme-detail">Welcome and aims</div>
+        </li>
+        <li>
+          <time class="programme-time" datetime="14:10">14:10</time>
+          <div class="programme-detail">Clinical TDM in critical care, including Southmead practice <em>(Maha Albur)</em></div>
+        </li>
+        <li>
+          <time class="programme-time" datetime="14:45">14:45</time>
+          <div class="programme-detail">ECMO PKPD <em>(Ya-Hui Liang)</em></div>
+        </li>
+        <li>
+          <time class="programme-time" datetime="15:10">15:10</time>
+          <div class="programme-detail">Drug stability <em>(Gavin Deas)</em></div>
+        </li>
+        <li>
+          <time class="programme-time" datetime="15:25">15:25</time>
+          <div class="programme-detail">PKPD lab</div>
+        </li>
+        <li>
+          <time class="programme-time" datetime="15:45">15:45</time>
+          <div class="programme-detail">Break and lab tour <em>(subject to availability)</em></div>
+        </li>
+        <li>
+          <time class="programme-time" datetime="16:00">16:00</time>
+          <div class="programme-detail">Discussion on the Bristol TDM service and sample-to-result pathway</div>
+        </li>
+        <li>
+          <time class="programme-time" datetime="16:30">16:30</time>
+          <div class="programme-detail">Close</div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="details-band" aria-labelledby="register-heading">
+      <div>
+        <h2 id="register-heading">Join the workshop</h2>
+        <p>Please use your work email when you register.</p>
+      </div>
+      <div class="register-box">
+        <a class="button button-primary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=MH_ksn3NTkql2rGM8aQVGxphFMMo4AJJtf1sIwoNrNFUMVIzVVpJQk0yWjdZMUlQMlNURzYxQ0ZGNy4u">Register in Microsoft Forms</a>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

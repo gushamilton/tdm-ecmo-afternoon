@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TDM in critical care workshop//Event calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:tdm-critical-care-20270112@gushamilton.github.io
+DTSTAMP:20261207T121433Z
+DTSTART:20270112T140000Z
+DTEND:20270112T163000Z
+SUMMARY:Therapeutic drug monitoring in critical care
+LOCATION:Southmead Hospital
+DESCRIPTION:A cross-trust workshop for adult\, paediatric and neonatal crit
+ ical care\, pharmacy\, microbiology and laboratory colleagues. Room detail
+ s will follow.\n\nProgramme and registration: https://gushamilton.github.i
+ o/tdm-ecmo-afternoon/
+URL:https://gushamilton.github.io/tdm-ecmo-afternoon/
+STATUS:TENTATIVE
+END:VEVENT
+END:VCALENDAR
